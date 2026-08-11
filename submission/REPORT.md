@@ -13,17 +13,17 @@
 
 ## 2. Kết quả kỹ thuật
 
-- Điểm `validate_logs.py`:
-- Tổng số traces:
-- Số PII leak còn lại:
-- Link/đường dẫn dashboard:
+- Điểm `validate_logs.py`: 100/100
+- Tổng số traces: 20
+- Số PII leak còn lại: 0
+- Link/đường dẫn dashboard: `config/dashboard.yaml`
 
 ## 3. Logging và tracing
 
-- Evidence correlation ID:
-- Evidence PII redaction:
-- Evidence trace waterfall:
-- Giải thích một span đáng chú ý:
+- Evidence correlation ID: `submission/evidence/correlation_id_log.png`
+- Evidence PII redaction: `submission/evidence/pii_redacted_log.png`
+- Evidence trace waterfall: `submission/evidence/trace_waterfall.png`
+- Giải thích một span đáng chú ý: Span `generate` (thuộc class `FakeLLM`) là nơi xử lý phản hồi từ mô hình ngôn ngữ lớn, chiếm khoảng 150ms độ trễ trong điều kiện bình thường. Đây là span tốn nhiều thời gian nhất của toàn bộ trace và chịu ảnh hưởng trực tiếp bởi độ dài output token sinh ra.
 
 ## 4. Prompt versioning
 
@@ -31,14 +31,14 @@
 - Version/label baseline: `baseline` (Version 1)
 - Version/label candidate: `candidate` (Version 2)
 - Trace ID của mỗi version:
-  - Trace ID (baseline): [Điền Trace ID khi chạy với nhãn baseline tại đây]
-  - Trace ID (candidate): [Điền Trace ID khi chạy với nhãn candidate tại đây]
-- Bằng chứng đổi label hoặc rollback: [Điền đường dẫn ảnh evidence rollback tại đây, ví dụ: `submission/evidence/rollback.png`]
+  - Trace ID (baseline): `e195f09749eedc43ff265ad0e03a4369` (Version 1)
+  - Trace ID (candidate): `24a84370f98d4c52c251af5d1ae3d194` (Version 2)
+- Bằng chứng đổi label hoặc rollback: `submission/evidence/prompt_rollback.png`
 
 ## 5. Dashboard, SLO và alerts
 
-- Kết quả `validate_dashboard.py`:
-- Evidence dashboard:
+- Kết quả `validate_dashboard.py`: HỢP LỆ (6/6 panel có trong dashboard contract)
+- Evidence dashboard: `submission/evidence/dashboard.png`
 - SLO đã chọn và lý do:
   - **latency_p95_ms <= 3000ms (Mục tiêu 99.5% requests):** Đảm bảo phản hồi từ chatbot đủ nhanh để tối ưu hóa trải nghiệm người dùng, hạn chế tình trạng chờ đợi quá lâu gây drop-off.
   - **error_rate_pct <= 2% (Mục tiêu 99.0% requests):** Đảm bảo tính sẵn sàng và tin cậy của chatbot, cho phép tối đa 2% lỗi hệ thống (từ phía LLM API rate-limit hoặc RAG timeout).
