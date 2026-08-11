@@ -52,8 +52,8 @@
 
 - Challenge ID: day13-k4-observability-v1
 - Triệu chứng từ metrics: Latency p95 tăng đột biến > 2500ms đối với các request thuộc feature `monitoring` (vượt ngưỡng SLO 2000ms).
-- Trace ID liên quan: `req-b0fc1aab` (Trace ID: `4bf20beff58f11bba78b1bb944a7c881`)
-- Log line/correlation ID liên quan: `req-b0fc1aab` (Event: `response_sent`, latency_ms: 3526ms, feature: `monitoring`)
+- Trace ID liên quan: `req-124a78de` (Trace ID: `17efb15ca342a1a0f8d2cedb5c56661d`)
+- Log line/correlation ID liên quan: `req-124a78de` (Event: `response_sent`, latency_ms: 2661.8ms, feature: `monitoring`)
 - Root cause: Incident `rag_slow` đã kích hoạt độ trễ giả lập 2.5 giây tại bước RAG Retrieval đối với các yêu cầu có `feature: monitoring`.
 - Fix action:
   1. Triển khai Caching (Redis/In-memory) cho các tài liệu RAG truy vấn thường xuyên.
