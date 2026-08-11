@@ -5,6 +5,7 @@ import sys
 import time
 from pathlib import Path
 
+# pyrefly: ignore [missing-import]
 import httpx
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
