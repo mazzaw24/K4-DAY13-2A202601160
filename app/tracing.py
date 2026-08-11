@@ -4,6 +4,7 @@ import os
 from typing import Any
 
 try:
+    # pyrefly: ignore [missing-import]
     from langfuse import get_client, observe
 
     LANGFUSE_SDK_AVAILABLE = True
