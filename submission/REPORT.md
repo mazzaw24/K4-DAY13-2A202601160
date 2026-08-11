@@ -3,8 +3,8 @@
 ## 1. Thông tin nhóm
 
 - Tên nhóm: Nhóm 2A - Day 13
-- Repository URL:
-- Commit SHA cuối:
+- Repository URL: `https://github.com/mazzaw24/K4-DAY13-2A202601160`
+- Commit SHA cuối: `371b17a49f9a8dc5a713fa6cf48d420e6cee979c`
 - Thành viên và vai trò:
   - **Đào Trung Hiếu** (Thành viên A - Logging & Middleware): Phụ trách CP1 (Xử lý Middleware, cấu hình Correlation ID, gán log metadata trong `app/middleware.py`, `app/main.py`).
   - **Phan Văn Hoàng Nam** (Thành viên B - Security & Compliance): Phụ trách CP1 (Uncomment processor, cấu hình regex patterns che PII trong `app/pii.py`, `app/logging_config.py`).
@@ -50,14 +50,18 @@
 
 ## 6. Điều tra challenge
 
-- Challenge ID:
-- Triệu chứng từ metrics:
-- Trace ID liên quan:
-- Log line/correlation ID liên quan:
-- Root cause:
+- Challenge ID: day13-k4-observability-v1
+- Triệu chứng từ metrics: Latency p95 tăng đột biến > 2500ms đối với các request thuộc feature `monitoring` (vượt ngưỡng SLO 2000ms).
+- Trace ID liên quan: `req-b0fc1aab` (Trace ID: `4bf20beff58f11bba78b1bb944a7c881`)
+- Log line/correlation ID liên quan: `req-b0fc1aab` (Event: `response_sent`, latency_ms: 3526ms, feature: `monitoring`)
+- Root cause: Incident `rag_slow` đã kích hoạt độ trễ giả lập 2.5 giây tại bước RAG Retrieval đối với các yêu cầu có `feature: monitoring`.
 - Fix action:
+  1. Triển khai Caching (Redis/In-memory) cho các tài liệu RAG truy vấn thường xuyên.
+  2. Tối ưu hóa Vector Search Index (HNSW/IVF) để giảm thời gian tìm kiếm context.
+  3. Cấu hình Timeout threshold cho RAG Retrieval (max 1.5s) kèm chế độ Fallback trả lời không dùng RAG nếu timeout.
 - Preventive measure:
-
+  1. Cấu hình Alert Rule cảnh báo khi RAG Retrieval latency p95 > 2000ms kéo dài trên 2 phút.
+  2. Áp dụng Circuit Breaker tự động ngắt RAG khi hạ tầng Vector Store gặp sự cố chậm trễ.
 ## 7. Đóng góp cá nhân
 
 Với mỗi thành viên, ghi rõ nhiệm vụ và link commit/PR tương ứng.
