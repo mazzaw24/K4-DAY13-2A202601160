@@ -27,18 +27,26 @@
 
 ## 4. Prompt versioning
 
-- Prompt name:
-- Version/label baseline:
-- Version/label candidate:
+- Prompt name: `day13-chat`
+- Version/label baseline: `baseline` (Version 1)
+- Version/label candidate: `candidate` (Version 2)
 - Trace ID của mỗi version:
-- Bằng chứng đổi label hoặc rollback:
+  - Trace ID (baseline): [Điền Trace ID khi chạy với nhãn baseline tại đây]
+  - Trace ID (candidate): [Điền Trace ID khi chạy với nhãn candidate tại đây]
+- Bằng chứng đổi label hoặc rollback: [Điền đường dẫn ảnh evidence rollback tại đây, ví dụ: `submission/evidence/rollback.png`]
 
 ## 5. Dashboard, SLO và alerts
 
 - Kết quả `validate_dashboard.py`:
 - Evidence dashboard:
 - SLO đã chọn và lý do:
+  - **latency_p95_ms <= 3000ms (Mục tiêu 99.5% requests):** Đảm bảo phản hồi từ chatbot đủ nhanh để tối ưu hóa trải nghiệm người dùng, hạn chế tình trạng chờ đợi quá lâu gây drop-off.
+  - **error_rate_pct <= 2% (Mục tiêu 99.0% requests):** Đảm bảo tính sẵn sàng và tin cậy của chatbot, cho phép tối đa 2% lỗi hệ thống (từ phía LLM API rate-limit hoặc RAG timeout).
+  - **daily_cost_usd <= 2.5 (Mục tiêu 100.0% requests):** Giới hạn chi phí sử dụng LLM hàng ngày để kiểm soát ngân sách vận hành của doanh nghiệp.
+  - **quality_score_avg >= 0.75 (Mục tiêu 95.0% requests):** Proxy đánh giá chất lượng câu trả lời để đảm bảo chatbot phản hồi đúng trọng tâm và tận dụng tốt tài liệu RAG.
 - Alert rules và runbook:
+  - Đã cấu hình 3 cảnh báo kỹ thuật chính tại [config/alert_rules.yaml](file:///d:/Lap13/K4-DAY13-2A202601160/config/alert_rules.yaml).
+  - Runbook xử lý chi tiết (mitigation, owner, 3 bước debug đầu tiên) đã được thiết lập đầy đủ tại [docs/alerts.md](file:///d:/Lap13/K4-DAY13-2A202601160/docs/alerts.md).
 
 ## 6. Điều tra challenge
 
